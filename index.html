@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d18"><title>A New Year With You • Wimuuu</title>
+<meta name="description" content="A little universe for Wimu, a new year of blooming lilies, lanterns and love letters.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas><canvas id="garden" aria-label="A three-dimensional garden of individually blooming lilies"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="top-actions"><button class="iconbutton" id="musicBtn" aria-label="Enable sound" title="Enable sound">♫</button></div>
+</header>
+<main id="main">
+<section class="scene active" data-chapter="0" aria-label="The First Bloom">
+  <div class="intro" id="intro">
+    <span class="eyebrow">31 DECEMBER 2026 · 1 JANUARY 2027</span>
+    <h1>A new year<br><i>with you.</i></h1>
+    <button class="primary" id="begin">Open your gift <span>✧</span></button>
+    <div class="subtle">For my Wimuuu, with love.</div>
+  </div>
+  <div class="garden-in" id="gardenIn" hidden>
+    <div class="garden-heading">
+      <h2>Happy New Year,<br><i>Wimuuu.</i></h2>
+    </div>
+    <div class="garden-control">
+      <div class="garden-buttons"><button class="glass-button" id="replayBloom">↻ Bloom again</button><button class="glass-button" id="fireworksBtn">✦ Fireworks</button><button class="glass-button" id="toggleView">Explore garden</button></div>
+    </div>
+  </div>
+  <div id="fallback" hidden>This garden requires WebGL 2. Please open the gift in a recent browser with hardware acceleration enabled.</div>
+</section>
+<section class="scene content-scene jar-scene" data-chapter="1" aria-label="365 Little Loves">
+  <div class="letter-intro">
+    <div class="scene-copy"><h2>365 little<br><i>loves.</i></h2><p>365 little letters for you, Wimuuu. Every single one is yours to read, whenever you want.</p><button class="primary" id="randomLetter">Open a random letter <span>♡</span></button></div>
+    <div class="jar-wrap" aria-hidden="true"><div class="jar-glow"></div><div class="jar"><div class="jar-lid"></div><div class="jar-neck"></div><div class="jar-glass"><div id="papers"></div><div class="jar-label"><span>♡</span><strong>365</strong><small>little loves</small></div></div></div><div class="jar-base"></div></div>
+  </div>
+  <div class="letter-library">
+    <div class="letter-toolbar"><div><h3>Your letters</h3><p>All 365 ready to read</p></div><form id="letterJump"><label for="letterNumber">Find a letter</label><div class="letter-jump-controls"><input id="letterNumber" type="number" min="1" max="365" value="1" required aria-label="Letter number"><button type="submit" class="glass-button">Go</button></div></form></div>
+    <div class="letter-grid" id="letterGrid" tabindex="0" aria-label="All 365 letters"></div>
+  </div>
+  <dialog id="noteDialog"><button class="close" aria-label="Close letter">×</button><span class="eyebrow" id="noteDay">A LITTLE LOVE</span><div class="paper-heart">♡</div><p class="letter-salutation">My dear Wimuuu,</p><h3 id="noteText"></h3><div class="signature">With love, Kaveesh</div><div class="letter-dialog-actions"><button class="glass-button" id="letterPrev" aria-label="Previous letter">Previous</button><button class="glass-button" id="letterNext" aria-label="Next letter">Next</button></div></dialog>
+</section>
+<section class="scene lantern-scene" data-chapter="2" aria-label="Lanterns">
+  <button type="button" class="lantern-sky" id="lanternSky" aria-label="Release more lanterns"><span class="lantern-field" id="lanternField" aria-hidden="true"></span></button>
+</section>
+<section class="scene finale-scene" data-chapter="3" aria-label="Happy New Year">
+  <div class="finale-card">
+    <h2>Happy New Year <i>Wimu</i></h2>
+    <div class="finale-letter">
+      <p class="letter">To my Wimuuu,</p>
+      <p class="letter">If you ask me what my favourite part of 2026 was, I won’t even have to think about it. It was you.</p>
+      <p class="letter">I still smile when your name comes up on my phone. I love hearing about your day, even when you think there’s nothing interesting to tell me. And look at you now, big boss madam. I hope you know how proud I am of you. I’ve seen how much effort it took to get here. Even on the days when all you could do was get through the day, I was proud of you then too.</p>
+      <p class="letter">I hope 2027 is gentle with you, Wimu. I hope you get the things you’ve been quietly wishing for. I hope you have more days when you laugh until your cheeks hurt and more nights when you can put your phone down and fall asleep without worrying about tomorrow.</p>
+      <p class="letter">And for us? I want more silly calls, more laughing over things that you &amp; me did or doing funny, and more chances to love you better in the little ways that matter. More than anything, I just want to be close to you.</p>
+      <p class="letter">I’m so happy I met you, Wimuuu. And I’m so happy I get to be with you for another year and for the rest of my life.</p>
+      <p class="letter">Happy New Year wimuuu ❤️<br>Always yours<br>Kaveesh</p>
+    </div>
+    <button class="primary" id="finalFireworks">One more sky full of fireworks <span>✦</span></button><button class="quiet" id="restart">Return to our garden</button>
+  </div>
+</section>
+</main>
+<div id="gardenView" hidden>
+  <button id="exitGardenView" class="iconbutton" aria-label="Exit garden view">×</button>
+  <div id="walkControls" hidden>
+    <p class="walk-hint"><span class="walk-touch">Hold an arrow to walk · Drag to look</span><span class="walk-keyboard">W / S or ↑ / ↓ to walk · Drag to look</span></p>
+    <div class="walk-buttons">
+      <button class="iconbutton" data-walk-direction="1" aria-label="Walk forward">↑</button>
+      <button class="iconbutton" data-walk-direction="-1" aria-label="Walk backward">↓</button>
+    </div>
+  </div>
+</div>
+<nav class="chapterbar" aria-label="Chapters">
+  <button id="prevChapter" class="step-arrow" aria-label="Previous chapter">‹</button>
+  <div class="chapter-list">
+    <button class="chapter selected" data-go="0"><span>✿</span><small>Bloom</small></button>
+    <button class="chapter" data-go="1"><span>♡</span><small>365 Loves</small></button>
+    <button class="chapter" data-go="2"><span>♢</span><small>Lanterns</small></button>
+    <button class="chapter" data-go="3"><span>▣</span><small>Finale</small></button>
+  </div>
+  <button id="nextChapter" class="step-arrow" aria-label="Next chapter">›</button>
+</nav>
+<audio id="music" loop preload="none" src="music.mp3"></audio>
+<script src="garden-walk.js"></script><script src="software-garden.js"></script><script src="garden.js"></script><script src="letters.js"></script><script src="firework-sound.js"></script><script src="app.js"></script>
+</body></html>
